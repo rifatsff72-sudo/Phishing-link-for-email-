@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Email Login & Forgot Password</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-[#f4f6f9] text-[#111827] font-[system-ui,-apple-system,BlinkMacSystemFont,'Segoe_UI',Roboto,sans-serif] flex items-center justify-center p-4 antialiased">
+
+  <!-- Main Authentication Card Wrapper -->
+  <main class="w-full max-w-[400px]">
+
+    <!-- LOGIN VIEW -->
+    <section
+      id="login-view"
+      class="bg-white border border-gray-200 rounded-2xl px-6 py-7 sm:px-7 sm:py-8 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-all duration-200"
+      aria-label="Email Login"
+    >
+      <div class="mb-6">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2563eb] flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-gray-900 mb-1.5">Sign in</h1>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Enter your email and password to access your account.
+        </p>
+      </div>
+
+      <form id="login-form" novalidate class="space-y-4">
+        <div>
+          <label for="login-email" class="block text-sm font-semibold text-gray-800 mb-1.5">
+            Email address
+          </label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+            class="w-full px-3.5 py-2.5 text-[0.95rem] bg-white border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#2563eb] focus:ring-4 focus:ring-blue-600/15"
+          />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="login-password" class="text-sm font-semibold text-gray-800">
+              Password
+            </label>
+            <button
+              type="button"
+              id="show-forgot-btn"
+              class="text-xs sm:text-sm font-medium text-[#2563eb] hover:text-[#1d4ed8] hover:underline focus:outline-none focus:underline cursor-pointer"
+            >
+              Forgot password?
+            </button>
+          </div>
+          <div class="relative">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+              class="w-full pl-3.5 pr-11 py-2.5 text-[0.95rem] bg-white border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#2563eb] focus:ring-4 focus:ring-blue-600/15"
+            />
+            <button
+              type="button"
+              id="toggle-password-btn"
+              aria-label="Show password"
+              aria-pressed="false"
+              class="absolute inset-y-0 right-0 px-3 flex items-center text-gray-400 hover:text-gray-600 focus:outline-none focus:text-[#2563eb] cursor-pointer"
+            >
+              <svg id="eye-open-icon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <svg id="eye-closed-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p id="login-message" role="status" aria-live="polite" class="min-h-[20px] text-xs sm:text-sm font-medium"></p>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 px-4 text-[0.95rem] font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.99] rounded-xl shadow-sm transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-600/25"
+        >
+          Log in
+        </button>
+      </form>
+    </section>
+
+    <!-- FORGOT PASSWORD VIEW -->
+    <section
+      id="forgot-view"
+      class="hidden bg-white border border-gray-200 rounded-2xl px-6 py-7 sm:px-7 sm:py-8 shadow-[0_8px_24px_rgba(15,23,42,0.06)] transition-all duration-200"
+      aria-label="Forgot Password"
+    >
+      <div class="mb-6">
+        <div class="w-10 h-10 rounded-xl bg-blue-50 text-[#2563eb] flex items-center justify-center mb-4">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
+          </svg>
+        </div>
+        <h1 class="text-2xl font-bold tracking-tight text-gray-900 mb-1.5">Reset password</h1>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Enter the email linked to your account and we will send a reset link.
+        </p>
+      </div>
+
+      <form id="forgot-form" novalidate class="space-y-4">
+        <div>
+          <label for="forgot-email" class="block text-sm font-semibold text-gray-800 mb-1.5">
+            Email address
+          </label>
+          <input
+            type="email"
+            id="forgot-email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+            class="w-full px-3.5 py-2.5 text-[0.95rem] bg-white border border-gray-300 rounded-xl text-gray-900 placeholder-gray-400 outline-none transition focus:border-[#2563eb] focus:ring-4 focus:ring-blue-600/15"
+          />
+        </div>
+
+        <p id="forgot-message" role="status" aria-live="polite" class="min-h-[20px] text-xs sm:text-sm font-medium"></p>
+
+        <div class="space-y-2.5 pt-1">
+          <button
+            type="submit"
+            class="w-full py-2.5 px-4 text-[0.95rem] font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] active:scale-[0.99] rounded-xl shadow-sm transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-blue-600/25"
+          >
+            Send reset link
+          </button>
+          <button
+            type="button"
+            id="back-to-login-btn"
+            class="w-full py-2.5 px-4 text-sm font-medium text-gray-700 bg-gray-100 hover:bg-gray-200 border border-gray-300 rounded-xl transition cursor-pointer focus:outline-none focus:ring-4 focus:ring-gray-300/40"
+          >
+            Back to sign in
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <script>
+    const loginView = document.getElementById("login-view");
+    const forgotView = document.getElementById("forgot-view");
+    const showForgotBtn = document.getElementById("show-forgot-btn");
+    const backToLoginBtn = document.getElementById("back-to-login-btn");
+    const loginForm = document.getElementById("login-form");
+    const forgotForm = document.getElementById("forgot-form");
+    const loginEmailInput = document.getElementById("login-email");
+    const loginPasswordInput = document.getElementById("login-password");
+    const forgotEmailInput = document.getElementById("forgot-email");
+    const loginMessage = document.getElementById("login-message");
+    const forgotMessage = document.getElementById("forgot-message");
+    const togglePasswordBtn = document.getElementById("toggle-password-btn");
+    const eyeOpenIcon = document.getElementById("eye-open-icon");
+    const eyeClosedIcon = document.getElementById("eye-closed-icon");
+
+    function setMessage(element, text, type) {
+      element.textContent = text;
+      element.className = "min-h-[20px] text-xs sm:text-sm font-medium";
+      if (type === "error") element.classList.add("text-red-600");
+      else if (type === "success") element.classList.add("text-green-700");
+    }
+
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim());
+    }
+
+    togglePasswordBtn.addEventListener("click", () => {
+      const isHidden = loginPasswordInput.type === "password";
+      loginPasswordInput.type = isHidden ? "text" : "password";
+      togglePasswordBtn.setAttribute("aria-label", isHidden ? "Hide password" : "Show password");
+      togglePasswordBtn.setAttribute("aria-pressed", String(isHidden));
+      eyeOpenIcon.classList.toggle("hidden", isHidden);
+      eyeClosedIcon.classList.toggle("hidden", !isHidden);
+    });
+
+    showForgotBtn.addEventListener("click", () => {
+      const currentEmail = loginEmailInput.value.trim();
+      if (currentEmail) forgotEmailInput.value = currentEmail;
+      setMessage(loginMessage, "", "");
+      setMessage(forgotMessage, "", "");
+      loginView.classList.add("hidden");
+      forgotView.classList.remove("hidden");
+      forgotEmailInput.focus();
+    });
+
+    backToLoginBtn.addEventListener("click", () => {
+      setMessage(forgotMessage, "", "");
+      forgotView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      loginEmailInput.focus();
+    });
+
+    loginForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = loginEmailInput.value.trim();
+      const password = loginPasswordInput.value;
+
+      if (!isValidEmail(email)) {
+        setMessage(loginMessage, "Please enter a valid email address.", "error");
+        loginEmailInput.focus();
+        return;
+      }
+      if (!password) {
+        setMessage(loginMessage, "Please enter your password.", "error");
+        loginPasswordInput.focus();
+        return;
+      }
+      setMessage(loginMessage, "Checking credentials...", "success");
+    });
+
+    forgotForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const email = forgotEmailInput.value.trim();
+
+      if (!isValidEmail(email)) {
+        setMessage(forgotMessage, "Please enter a valid email address.", "error");
+        forgotEmailInput.focus();
+        return;
+      }
+      setMessage(
+        forgotMessage,
+        "If that email is registered, a password reset link has been sent.",
+        "success"
+      );
+    });
+  </script>
+</body>
+</html>
